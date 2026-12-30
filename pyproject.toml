@@ -1,0 +1,111 @@
+[project]
+name = "kokab_core"
+description = "Generic functionality shared across the packages of the Kokab Scientific Collaboration"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Meesum Qazalbash", email = "meesumqazalbash@gmail.com" },
+    { name = "Muhammad Zeeshan", email = "m.zeeshan5885@gmail.com" },
+    { name = "Richard O'Shaughnessy", email = "richardoshaughnessyrossma@gmail.com" },
+]
+maintainers = [
+    { name = "Meesum Qazalbash", email = "meesumqazalbash@gmail.com" }
+]
+dynamic = ["version"]
+license = { file = "LICENSE" }
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "equinox>=0.13.8",
+    "h5py>=3.16.0",
+    "jaxtyping>=0.3.11",
+    "loguru>=0.7.3",
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "quadax>=0.3.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/kokabsc/kokab_core"
+Issues = "https://github.com/kokabsc/kokab_core/issues"
+
+[project.optional-dependencies]
+cpu = ["jax>=0.11.0"]
+cuda12 = ["jax[cuda12]>=0.11.0"]
+cuda13 = ["jax[cuda13]>=0.11.0"]
+tpu = ["jax[tpu]>=0.11.0"]
+
+[dependency-groups]
+dev = ["prek>=0.2.30", "setuptools>=75.6.0"]
+bench = [
+    "pytest-benchmark>=5.1.0",
+    { include-group = "test" },
+]
+docs = [
+    "myst-parser>=4.0.0",
+    "sphinx>=8.1.0",
+    "sphinx-autobuild>=2024.10.3",
+    "sphinx-copybutton>=0.5.2",
+    "sphinx-design>=0.6.1",
+    "sphinx-rtd-theme>=3.0.0",
+]
+test = [
+    "absl-py>=2.5.0",
+    "chex>=0.1.92",
+    "pytest>=8.3.0",
+    "scipy>=1.13.0",
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.docformatter]
+# The ``summaries`` are not (yet) 75 characters because the summary lines can't be
+# automatically wrapped and must be re-written, which should be done at some point.
+recursive = true
+wrap-summaries = 88
+wrap-descriptions = 88
+syntax = "numpy"
+
+[tool.pytest.ini_options]
+addopts = ["-v", "--color=yes"]
+doctest_optionflags = [
+    "ELLIPSIS",
+    "NORMALIZE_WHITESPACE",
+    "IGNORE_EXCEPTION_DETAIL",
+]
+filterwarnings = [
+    "error",
+    "ignore:numpy.ufunc size changed,:RuntimeWarning",
+    "ignore:Using a non-tuple sequence:FutureWarning",
+    "ignore:jax.tree_structure is deprecated:FutureWarning",
+    "ignore:numpy.linalg support is experimental:UserWarning",
+    "ignore:scipy.linalg support is experimental:UserWarning",
+    "once:No GPU:UserWarning",
+    "once::DeprecationWarning",
+]
+
+[tool.setuptools.packages]
+find = { where = ["src/"] }
+
+[tool.setuptools.dynamic]
+version = { attr = "kokab_core.version.__version__" }
+
+# uv.lock is not tracked, so CI resolves afresh. A release that ships no Linux wheel
+# (nvidia-cudnn-cu12 9.29.0.40 came out with a Windows wheel alone) is then chosen
+# for the cuda12 extra and fails every `uv sync` and `uv check` on Linux; this makes
+# the resolver pass over any release without a wheel for the platform CI runs on.
+[tool.uv]
+required-environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
