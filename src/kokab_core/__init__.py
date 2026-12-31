@@ -15,4 +15,3 @@ from . import (
     serialization as serialization,
     utils as utils,
 )
-from .version import __version__ as __version__
