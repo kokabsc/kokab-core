@@ -2,6 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 
 
+from importlib.metadata import version
+
+
+__version__ = version("kokab_core")
+
 from . import (
     bijections as bijections,
     constants as constants,
@@ -15,4 +20,3 @@ from . import (
     serialization as serialization,
     utils as utils,
 )
-from .version import __version__ as __version__
