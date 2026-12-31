@@ -17,10 +17,10 @@ from docutils import nodes
 
 sys.path.insert(0, os.path.abspath("_ext"))
 
-from kokab_core.data import __version__  # noqa: E402
+from kokab_core import __version__  # noqa: E402
 
 
-project = "kokab_core.data"
+project = "Kokab-Core"
 author = "The Kokab-Core Authors"
 copyright = "2026, The Kokab-Core Authors"  # noqa: A001
 release = __version__
@@ -46,11 +46,15 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 # An unresolved reference is a warning, and the build is run with ``-W``: a name a
 # docstring points at that is not there fails the build and not a reader.
 nitpicky = True
-# What a signature's annotations name and no inventory holds: h5py's and pydantic's
+# What a signature's annotations name and no inventory holds: jaxtyping's array types,
+# h5py's and pydantic's
 # classes by the private modules they say they are from, type variables, and this
 # package's own private modules. A docstring's own references are to public names.
 nitpick_ignore_regex = [
     ("py:class", r"h5py\..*"),
+    ("py:class", r"Array|ArrayLike|PyTree|PRNGKeyArray"),
+    ("py:class", r"jaxtyping\..*"),
+    ("py:class", r"kokab_core(\.\w+)*\._\w+(\.\w+)*"),
     ("py:class", r"pydantic.*"),
     ("py:class", r"annotated_types\..*"),
     ("py:class", r"pathlib\._local\.Path"),
@@ -102,6 +106,8 @@ napoleon_use_ivar = False
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3/", None),
     "numpy": ("https://numpy.org/doc/stable/", None),
+    "jax": ("https://docs.jax.dev/en/latest/", None),
+    "equinox": ("https://docs.kidger.site/equinox/", None),
     "pydantic": ("https://docs.pydantic.dev/latest/", None),
 }
 
@@ -113,12 +119,15 @@ html_theme = "sphinx_rtd_theme"
 pygments_style = "github-dark"
 html_theme_options = {
     "collapse_navigation": False,
+    "logo_only": True,
     "navigation_depth": 3,
+    # The logo is drawn for a dark ground.
     "style_nav_header_background": "#111111",
 }
+html_logo = "assets/kokab-core-logo-on-dark.svg"
 html_favicon = "assets/favicon.svg"
 html_static_path = ["_static"]
-html_css_files = ["data.css"]
+html_css_files = ["site.css"]
 
 
 def number_lines(app, doctree) -> None:

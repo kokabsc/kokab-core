@@ -1,10 +1,7 @@
 # Parameters
 
-The names the package can derive and write a prior over.
+The names of the parameters of a compact binary, as one closed vocabulary.
 
 ```{eval-rst}
-.. currentmodule:: kokab_core.data
-
-.. autoclass:: Parameters
-
+.. automodule:: kokab_core.parameters
 ```

@@ -1,8 +1,7 @@
 # Installation
 
-kokab_core.data is a module of [kokab_core][repo], `kokab_core.data`, and is installed with it. It
-is no longer a package of its own on PyPI. kokab_core supports **Python 3.14**; what
-the loaders themselves need of it is `numpy`, `h5py` and `pydantic`.
+Kokab-Core is installed from its [repository][repo]; it is not on PyPI. It supports
+**Python 3.12** and later.
 
 ## From the repository
 
@@ -23,7 +22,7 @@ uv sync --extra cpu --group test
 To check what was installed:
 
 ```bash
-uv run python -c "from kokab_core import data; print(data.__version__)"
+uv run python -c "import kokab_core; print(kokab_core.__version__)"
 ```
 
 The tests, the benchmarks and the build of this site are on the

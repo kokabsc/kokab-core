@@ -21,7 +21,7 @@ from sphinx.application import Sphinx
 from sphinx.pycode import ModuleAnalyzer
 
 
-PACKAGE = "kokab_core.data"
+PACKAGE = "kokab_core"
 
 
 def _assigned(tree: ast.Module) -> dict[str, tuple[str | None, str]]:

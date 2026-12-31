@@ -1,7 +1,8 @@
 # Cosmology
 
-The flat cosmologies a distance prior and a frame change are computed with.
+A flat cosmology, tabulated, and the Planck parameter sets it is known by.
 
 ```{eval-rst}
 .. automodule:: kokab_core.cosmology
+   :imported-members:
 ```

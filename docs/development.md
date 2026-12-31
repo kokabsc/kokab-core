@@ -1,16 +1,18 @@
 # Development
 
-How to work on kokab_core.data itself: the tests, the benchmarks and this site. kokab_core.data is the
-module `kokab_core.data`, and everything here is run from a checkout of
-[kokab_core][repo], set up as on the [Installation](installation.md) page. The hooks,
-the continuous integration and the releases are kokab_core's.
+How to work on Kokab-Core itself: the tests, the benchmarks and this site. Everything
+here is run from a checkout of [Kokab-Core][repo], set up as on the
+[Installation](installation.md) page.
 
 ## Tests
 
 ```bash
-uv run pytest tests/data
+uv run pytest tests
 uv run pytest tests/data/test_priors.py -k chi_eff
 ```
+
+The tests of a module are in the directory or the file of its name. What follows is
+about those of the data loaders, `tests/data`.
 
 The suite writes its own small synthetic files with `tests/data/synthetic.py`, into pytest's
 temporary directories, and touches no network: no released file is downloaded. The
@@ -73,7 +75,7 @@ and read by [MyST](https://myst-parser.readthedocs.io). Its configuration is
 `docs/conf.py`.
 
 ```bash
-uv run --group docs sphinx-build -W --keep-going -b html docs docs/_build/html
+make docs
 ```
 
 builds it into `docs/_build/html`; open `docs/_build/html/index.html`.
@@ -85,7 +87,7 @@ it does.
 To serve the site locally and have it rebuilt whenever a page changes:
 
 ```bash
-uv run --group docs sphinx-autobuild docs docs/_build/html
+make docs-serve
 ```
 
 The pages of the API Reference, under `docs/api/`, are written by hand and short:
