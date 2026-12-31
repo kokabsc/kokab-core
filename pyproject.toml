@@ -94,6 +94,8 @@ filterwarnings = [
     "once:No GPU:UserWarning",
     "once::DeprecationWarning",
 ]
+# The benchmarks write their files with the helper under tests/, read from the root.
+pythonpath = ["."]
 
 [tool.setuptools.packages]
 find = { where = ["src/"] }
