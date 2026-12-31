@@ -4,8 +4,8 @@
 """What the priors ask of a :class:`~kokab_core.cosmology.Cosmology`, in NumPy.
 
 The cosmology is tabulated on a redshift grid and interpolates by clamping, so a
-redshift or a distance off the grid is refused here, where it would otherwise be read
-as the grid's edge and nothing would say so.
+redshift or a distance off the grid is refused here, where it would otherwise be read as
+the grid's edge and nothing would say so.
 """
 
 import numpy as np
@@ -57,5 +57,6 @@ def dDLdz(cosmology: Cosmology, z: np.ndarray) -> np.ndarray:
 
 def log_dVc_dz(cosmology: Cosmology, z: np.ndarray) -> np.ndarray:
     r""":math:`\log(\mathrm{d}V_c/\mathrm{d}z)` over the whole sky, the volume in
-    :math:`\mathrm{Gpc}^3`."""
+    :math:`\mathrm{Gpc}^3`.
+    """
     return np.asarray(cosmology.logdVcdz(_checked(cosmology, z)), dtype=np.float64)

@@ -454,13 +454,13 @@ class TransformedDistribution(Distribution):
     def _from_parts(cls, base_dist: Distribution, bijection: Bijection) -> Self:
         r"""A ``cls`` holding exactly these two, without going through ``__init__``.
 
-        A subclass' ``__init__`` may be a builder rather than a constructor:
-        one may be handed bounds and grid sizes and build a box and a
-        network from them, which is the opposite of what reading a file needs -- the
-        parts are already there, and the class is only what they are labelled with. So
-        the fields are set the way ``equinox`` itself sets them when a module comes back
-        out of a transformation, and ``_align`` is still what settles them, so nothing
-        about the construction is skipped along with the builder.
+        A subclass' ``__init__`` may be a builder rather than a constructor: one may be
+        handed bounds and grid sizes and build a box and a network from them, which is
+        the opposite of what reading a file needs -- the parts are already there, and
+        the class is only what they are labelled with. So the fields are set the way
+        ``equinox`` itself sets them when a module comes back out of a transformation,
+        and ``_align`` is still what settles them, so nothing about the construction is
+        skipped along with the builder.
 
         The assignment has to be ``object.__setattr__``: ``equinox`` allows a field to
         be set only while the instance is one it is itself initialising, and an instance

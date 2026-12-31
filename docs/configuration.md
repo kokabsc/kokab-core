@@ -12,7 +12,7 @@ The examples read an injection file, `injections.hdf5`, and two event files,
 Each loader has one configuration model:
 
 | Loader | Configuration | Registered as |
-|---|---|---|
+| --- | --- | --- |
 | {py:class}`~kokab_core.data.LVKInjectionLoader` | {py:class}`~kokab_core.data.LVKInjectionConfig` | `LoaderKind.LVK_INJECTIONS`, `"lvk-injections"` |
 | {py:class}`~kokab_core.data.GWTCLoader` | {py:class}`~kokab_core.data.GWTCConfig` | `LoaderKind.GWTC`, `"gwtc"` |
 | {py:class}`~kokab_core.data.GWTCEventLoader` | {py:class}`~kokab_core.data.GWTCEventConfig` | `LoaderKind.GWTC_EVENT`, `"gwtc-event"` |
@@ -160,7 +160,7 @@ A complete configuration, as JSON:
 clears *any* configured criterion:
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | `ifar_threshold_yr` | Found if some pipeline's inverse false-alarm rate, in years, is above this. Default `1.0`; `null` applies no such criterion. |
 | `ifar_columns` | The columns holding those rates. By default they are found by name: every column with `ifar` in it, or failing that every `far_*` / `*_far` column, inverted. |
 | `snr_threshold` | Found if the signal-to-noise ratio is above this. Default `null`. |
