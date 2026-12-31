@@ -37,11 +37,8 @@ jobs:
         os:
           - ubuntu-latest
         python-version:
-          # TODO(Qazalbash):
-          # Due to limited Free GitHub Action Minutes, we are only supporting python 3.14.
-          # Public repositories have unlimited Free GitHub Action Minutes:
-          # https://docs.github.com/en/billing/concepts/product-billing/github-actions#free-use-of-github-actions
-          # If repository is public enable support starting from current stable python version.
+          - "3.12"
+          - "3.13"
           - "3.14"
     env:
       KOKAB_CORE_DEV_BUILD: 1
