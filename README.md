@@ -1,54 +1,40 @@
-# kokab_core
+<div align="center">
+  <picture>
+    <!-- Dark mode image -->
+    <source srcset="docs/assets/kokab-core-logo-on-dark.svg" media="(prefers-color-scheme: dark)">
+    <!-- Light mode image -->
+    <source srcset="docs/assets/kokab-core-logo-on-light.svg" media="(prefers-color-scheme: light)">
+    <!-- Fallback image -->
+    <img src="docs/assets/kokab-core-logo-on-light.svg" alt="Kokab-Core logo" width="420">
+  </picture>
+</div>
 
-The generic functionality shared across the packages of the Kokab Scientific
-Collaboration, in [JAX](https://docs.jax.dev) and
-[Equinox](https://docs.kidger.site/equinox/).
+<h2 align="center">
+The generic functionality shared across the packages of the Kokab Scientific Collaboration
+</h2>
 
-| Module | What it holds |
-| --- | --- |
-| `kokab_core.constraints` | Predicates with an `event_dim`, the one number every batch and event split is read off |
-| `kokab_core.bijections` | Maps whose `forward` and `inverse` return a value and a log-determinant |
-| `kokab_core.distributions` | Densities over arrays with a draw, and their wrappers |
-| `kokab_core.cosmology` | A flat cosmology and the Planck parameter sets |
-| `kokab_core.data` | Loaders for injection campaigns and GWTC posterior samples |
-| `kokab_core.parameters` | The names of the parameters of a compact binary |
-| `kokab_core.coordinates` | Changes between mass and spin coordinates |
-| `kokab_core.constants` | Physical constants |
-| `kokab_core.serialization` | `Serializable`, and every HDF5 helper |
-| `kokab_core.log` | `run_log`, the log file and the terminal lines of a run |
-| `kokab_core.utils` | Format-free helpers |
+<p align="center">
+  <a href="https://kokab-core.readthedocs.io/en/latest/installation.html"><b>Installation</b></a> |
+  <a href="https://kokab-core.readthedocs.io/"><b>Documentation</b></a>
+</p>
 
-The docstrings are the documentation.
+<p align="center">
+  <img src="https://img.shields.io/github/license/kokabsc/kokab_core?logo=open-source-initiative&logoColor=white&color=blue" alt="License">
+  <img src="https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue?logo=python&logoColor=white" alt="Python versions">
+  <a href="https://kokab-core.readthedocs.io/en/latest/?badge=latest">
+    <img src="https://img.shields.io/readthedocs/kokab-core?logo=Read-the-Docs" alt="Documentation Status">
+  </a>
+  <a href="https://github.com/kokabsc/kokab_core/actions/workflows/ci.yml">
+    <img src="https://github.com/kokabsc/kokab_core/actions/workflows/ci.yml/badge.svg" alt="CI">
+  </a>
+</p>
 
-## Install
+## Overview
 
-From a checkout, with [uv](https://docs.astral.sh/uv/), on Python 3.12 or later. The extra picks
-the JAX accelerator: `cpu`, `cuda12`, `cuda13` or `tpu`.
+Kokab-Core is what the packages of the **Kokab Scientific Collaboration** have in common, written once. Built on top of **JAX** and **Equinox**, it holds the pieces a package of the collaboration would otherwise write for itself, so that they are written, tested and fixed in one place.
 
-```bash
-git clone git@github.com:kokabsc/kokab_core.git
-cd kokab_core
-uv sync --extra cpu
-```
+It provides the constraints, bijections and distributions that models are built from, a cosmology, the names of the parameters of a compact binary and the changes between their coordinates, loaders for injection campaigns and GWTC posterior samples, a self-describing HDF5 serialization, and the log a run leaves behind.
 
-## A package built on this one
+## Contributing
 
-Logs through this package's sinks once it has asked to, where it is imported:
-
-```python
-from kokab_core import log
-
-log.admit("mypackage", __version__)
-```
-
-The log is configured by the environment: `KOKAB_CORE_LOG_LEVEL`, `KOKAB_CORE_LOG_DIR`,
-`KOKAB_CORE_LOG_FILE` and `KOKAB_CORE_DEBUG`. `KOKAB_CORE_DEFAULT_COSMOLOGY` names the
-default cosmology.
-
-## Development
-
-```bash
-uv sync --extra cpu --group dev --group test
-uv run pytest tests
-prek run --all-files
-```
+We welcome contributions from the community. If you would like to contribute to Kokab-Core, please see the [development guide](https://kokab-core.readthedocs.io/en/latest/development.html).

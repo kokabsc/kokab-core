@@ -35,6 +35,7 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://kokab-core.readthedocs.io/"
 Homepage = "https://github.com/kokabsc/kokab_core"
 Issues = "https://github.com/kokabsc/kokab_core/issues"
 
