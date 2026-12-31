@@ -1,0 +1,11 @@
+[environment]
+python-version = "3.14"
+
+[rules]
+import-not-found = "ignore"
+
+[src]
+include = [
+    "src/kokab_core/distributions",
+]
+respect-ignore-files = true
