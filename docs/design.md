@@ -1,8 +1,8 @@
 # Design notes
 
-This page records how kokab_core.data is designed, and why.
+This page records how `kokab_core.data` is designed, and why.
 
-## What kokab_core.data is built on
+## What the loaders are built on
 
 - **Validation up front.** A model with unknown fields forbidden, and files checked
   when the configuration is built, so a mistake fails before anything is read.
@@ -34,7 +34,7 @@ handling are written once and tested once, and a new format cannot forget one of
 them.
 
 **Nothing is folded into the prior.** A likelihood may want the reference prior
-combined with the comoving volume element. That is a modelling choice of one likelihood. kokab_core.data returns the prior density
+combined with the comoving volume element. That is a modelling choice of one likelihood. `kokab_core.data` returns the prior density
 alone and leaves the volume element to the population model.
 
 **Prior handling is explicit and off by default.** With no `prior` configured,

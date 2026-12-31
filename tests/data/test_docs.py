@@ -48,7 +48,7 @@ def _index() -> None:
 
 #: The files a page's examples read, written into the working directory before them.
 _FILES = {
-    "index.md": _index,
+    "loaders.md": _index,
     "getting_started.md": _getting_started,
     "configuration.md": _configuration,
     "priors.md": _priors,
@@ -57,9 +57,13 @@ _BLOCK = re.compile(r"^```python\n(.*?)^```$", re.M | re.S)
 
 
 def test_the_pages_with_examples_are_found():
-    assert {"index.md", "getting_started.md", "configuration.md", "extending.md"} <= {
-        page.name for page in PAGES
-    }
+    assert {
+        "index.md",
+        "loaders.md",
+        "getting_started.md",
+        "configuration.md",
+        "extending.md",
+    } <= {page.name for page in PAGES}
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda page: page.name)
