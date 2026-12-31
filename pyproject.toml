@@ -1,5 +1,6 @@
 [project]
 name = "kokab_core"
+version = "0.1.0"
 description = "Generic functionality shared across the packages of the Kokab Scientific Collaboration"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -11,7 +12,6 @@ authors = [
 maintainers = [
     { name = "Meesum Qazalbash", email = "meesumqazalbash@gmail.com" }
 ]
-dynamic = ["version"]
 license = { file = "LICENSE" }
 classifiers = [
     "Intended Audience :: Developers",

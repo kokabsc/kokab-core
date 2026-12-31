@@ -537,6 +537,7 @@ wheels = [
 
 [[package]]
 name = "kokab-core"
+version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "equinox" },
